@@ -1,0 +1,116 @@
+YOLO Export - Summary
+Date: 2025-10-09
+Result: Successful export of yolov8n model to ONNX, TensorFlow SavedModel and TFLite (INT8).
+Files created:
+- yolov8n.onnx (12.1 MB)
+- yolov8n_saved_model (SavedModel directory, ~40.1 MB)
+- yolov8n_saved_model\yolov8n_int8.tflite (3.1 MB)
+Saved to: C:\Users\aubre\OneDrive\Documents\My Docs\YOLO-Train&Export
+
+Notes / Warnings:
+- INT8 export used default calibration data (data=coco8.yaml). Only 4 images were available; >300 images recommended for reliable INT8 calibration.
+- Ultralytics auto-installed dependencies (onnx2tf, sng4onnx, tflite_support) — restart the runtime or re-open the shell for them to take effect.
+- TensorFlow in this environment is CPU-only (no TF CUDA support), while torch was installed with CUDA (torch 2.4.0+cu118).
+
+Components and versions (observed during export):
+- Python: 3.10.11
+- ultralytics: 8.2.64
+- torch: 2.4.0+cu118
+- torchvision: 0.19.0+cu118
+- onnx: 1.19.0
+- onnx2tf: 1.22.3
+- sng4onnx: 1.0.4
+- tflite_support: 0.1.0a1
+- tensorflow: 2.20.0
+- pybind11: 3.0.1
+- onnxslim: 0.1.70 (used during ONNX slimming)
+- Platform: Windows, 13th Gen Intel Core i5-13420H (CPU)
+
+Useful commands (PowerShell on Windows):
+- Activate virtualenv:
+    .\venv\Scripts\Activate.ps1
+  or (cmd):
+    .\venv\Scripts\activate
+
+- Install matching packages (as used):
+    pip install torch==2.4.0+cu118 torchvision==0.19.0+cu118 ultralytics==8.2.64 --extra-index-url https://download.pytorch.org/whl/cu118
+
+- Install export helpers (if needed / manually):
+    pip install sng4onnx onnx2tf==1.22.3 tflite_support
+
+- Run the export script:
+    python export.py
+
+- Export using Ultralytics CLI:
+    yolo export model=yolov8n.pt format=tflite imgsz=256 int8 project=./output
+
+- Predict / validate using exported TFLite:
+    yolo predict task=detect model=yolov8n_saved_model\yolov8n_int8.tflite imgsz=256 int8
+    yolo val task=detect model=yolov8n_saved_model\yolov8n_int8.tflite imgsz=256 data=coco.yaml int8
+
+- If you want reliable INT8 quantization, provide a dataset YAML (>=300 images) for calibration:
+    model.export(format='tflite', imgsz=256, int8=True, data='datasets/my_dataset.yaml', project='./output')
+
+Tips:
+- Reopen PowerShell / restart the environment after AutoUpdate installs packages.
+- If you need GPU TF TFLite conversion, install a TensorFlow build with CUDA support (careful with compatibility).
+- Use netron.app to visualize ONNX/TFLite: https://netron.app
+
+```// filepath: c:\Users\aubre\OneDrive\Documents\My Docs\YOLO-Train&Export\export_summary.txt
+YOLO Export - Summary
+Date: 2025-10-09
+Result: Successful export of yolov8n model to ONNX, TensorFlow SavedModel and TFLite (INT8).
+Files created:
+- yolov8n.onnx (12.1 MB)
+- yolov8n_saved_model (SavedModel directory, ~40.1 MB)
+- yolov8n_saved_model\yolov8n_int8.tflite (3.1 MB)
+Saved to: C:\Users\aubre\OneDrive\Documents\My Docs\YOLO-Train&Export
+
+Notes / Warnings:
+- INT8 export used default calibration data (data=coco8.yaml). Only 4 images were available; >300 images recommended for reliable INT8 calibration.
+- Ultralytics auto-installed dependencies (onnx2tf, sng4onnx, tflite_support) — restart the runtime or re-open the shell for them to take effect.
+- TensorFlow in this environment is CPU-only (no TF CUDA support), while torch was installed with CUDA (torch 2.4.0+cu118).
+
+Components and versions (observed during export):
+- Python: 3.10.11
+- ultralytics: 8.2.64
+- torch: 2.4.0+cu118
+- torchvision: 0.19.0+cu118
+- onnx: 1.19.0
+- onnx2tf: 1.22.3
+- sng4onnx: 1.0.4
+- tflite_support: 0.1.0a1
+- tensorflow: 2.20.0
+- pybind11: 3.0.1
+- onnxslim: 0.1.70 (used during ONNX slimming)
+- Platform: Windows, 13th Gen Intel Core i5-13420H (CPU)
+
+Useful commands (PowerShell on Windows):
+- Activate virtualenv:
+    .\venv\Scripts\Activate.ps1
+  or (cmd):
+    .\venv\Scripts\activate
+
+- Install matching packages (as used):
+    pip install torch==2.4.0+cu118 torchvision==0.19.0+cu118 ultralytics==8.2.64 --extra-index-url https://download.pytorch.org/whl/cu118
+
+- Install export helpers (if needed / manually):
+    pip install sng4onnx onnx2tf==1.22.3 tflite_support
+
+- Run the export script:
+    python export.py
+
+- Export using Ultralytics CLI:
+    yolo export model=yolov8n.pt format=tflite imgsz=256 int8 project=./output
+
+- Predict / validate using exported TFLite:
+    yolo predict task=detect model=yolov8n_saved_model\yolov8n_int8.tflite imgsz=256 int8
+    yolo val task=detect model=yolov8n_saved_model\yolov8n_int8.tflite imgsz=256 data=coco.yaml int8
+
+- If you want reliable INT8 quantization, provide a dataset YAML (>=300 images) for calibration:
+    model.export(format='tflite', imgsz=256, int8=True, data='datasets/my_dataset.yaml', project='./output')
+
+Tips:
+- Reopen PowerShell / restart the environment after AutoUpdate installs packages.
+- If you need GPU TF TFLite conversion, install a TensorFlow build with CUDA support (careful with compatibility).
+- Use netron.app to visualize ONNX/TFLite: https://netron.app
